@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <title>Realtime Chat</title>
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div id="app">
+    <!-- Login overlay -->
+    <div id="login-overlay" class="overlay">
+      <div class="card login-card">
+        <h2>Join Chat</h2>
+        <input id="nameInput" placeholder="Enter your name" maxlength="50" />
+        <div class="row">
+          <button id="joinBtn" class="btn primary">Join</button>
+        </div>
+        <p class="muted">No password required. Pick any name.</p>
+      </div>
+    </div>
+
+    <!-- Main chat -->
+    <div id="chat-wrapper" class="hidden">
+      <div class="sidebar">
+        <h3>Online</h3>
+        <ul id="userList" class="user-list"></ul>
+      </div>
+
+      <div class="chat-panel">
+        <div class="chat-header">
+          <h2>Realtime Chat</h2>
+          <div id="typingIndicator" class="muted"></div>
+        </div>
+
+        <ul id="messages" class="messages"></ul>
+
+        <form id="form" class="composer">
+          <button type="button" id="emojiBtn" class="emoji-btn">😀</button>
+          <emoji-picker id="emojiPicker" style="display:none;"></emoji-picker>
+          <input id="input" autocomplete="off" placeholder="Type a message..." maxlength="500" />
+          <button type="submit" class="btn send">Send</button>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- socket.io -->
+  <script src="/socket.io/socket.io.js"></script>
+  <!-- emoji picker (web component) -->
+  <script type="module" src="https://cdn.jsdelivr.net/npm/emoji-picker-element@^1/index.js"></script>
+  <!-- client -->
+  <script src="chat.js"></script>
+</body>
+</html>
